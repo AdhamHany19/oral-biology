@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty of Dentistry | Pharos University</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #040914;
+            --electric-blue: #00f2ff;
+            --deep-blue: #0077ff;
+            --glow-color: rgba(0, 242, 255, 0.35);
+            --glass-bg: rgba(10, 20, 38, 0.65);
+            --glass-border: rgba(0, 242, 255, 0.2);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas Background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Top Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(4, 9, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo i {
+            color: var(--electric-blue);
+            font-size: 1.3rem;
+        }
+
+        .nav-badge {
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--electric-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 1.5rem 2rem 1.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 18px;
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            color: var(--electric-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            max-width: 900px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 40%, var(--electric-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--deep-blue));
+            color: #040914;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 0 25px var(--glow-color);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px var(--glow-color);
+            color: #040914;
+        }
+
+        /* ATLAS MAIN SECTION */
+        .atlas-section {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            padding: 5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 980px;
+        }
+
+        /* Glass Tabs Navigation */
+        .navigation-tabs {
+            display: flex;
+            gap: 0.8rem;
+            background: rgba(10, 20, 38, 0.8);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            margin: 0 auto 2.5rem auto;
+            width: fit-content;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--electric-blue), #0088ff);
+            color: #040914;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        /* Content Container */
+        .content-section {
+            display: none;
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+        }
+
+        /* SLIDER COMPONENT */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto 1.5rem auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            background: #020610;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 420px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(4, 9, 20, 0.95), transparent);
+            padding: 20px 20px 15px 20px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Slider Prev/Next Controls */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(4, 9, 20, 0.75);
+            border: 1px solid var(--glass-border);
+            color: var(--electric-blue);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background: var(--electric-blue);
+            color: #040914;
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .slider-btn.prev { left: 14px; }
+        .slider-btn.next { right: 14px; }
+
+        /* Slider Dots */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--electric-blue);
+            width: 26px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        /* Hotspots & Labels */
+        .hotspot {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 0 15px var(--electric-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .hotspot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--electric-blue);
+            border-radius: 50%;
+            animation: pulseWave 2s infinite ease-out;
+        }
+
+        @keyframes pulseWave {
+            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+        }
+
+        .hotspot .label-card {
+            visibility: hidden;
+            opacity: 0;
+            width: 220px;
+            background: rgba(4, 9, 20, 0.95);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            position: absolute;
+            bottom: 135%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), 0 0 20px var(--glow-color);
+            pointer-events: none;
+            backdrop-filter: blur(12px);
+        }
+
+        .hotspot .label-card h4 {
+            color: var(--electric-blue);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .hotspot .label-card p {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            line-height: 1.3;
+        }
+
+        .hotspot:hover {
+            transform: scale(1.25);
+        }
+
+        .hotspot:hover .label-card {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 1.2rem;
+            border-left: 4px solid var(--electric-blue);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-top: 1.5rem;
+        }
+
+        .info-box strong { color: var(--text-primary); }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.3rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .navigation-tabs { flex-direction: column; width: 100%; }
+            .slide img, .slides-wrapper { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <i class="fa-solid fa-tooth"></i>
+            <span>Pharos University</span>
+        </div>
+        <div class="nav-badge">Faculty of Dentistry</div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <span class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Oral Biology 2112</span>
+        <h1 class="hero-title">Faculty of Dentistry<br>Pharos University</h1>
+        <p class="hero-subtitle">Undersupervision of Dr:Salma Alanasary</p>
+        <a href="#atlas" class="cta-btn">
+            <span>Start exploring</span>
+            <i class="fa-solid fa-arrow-down"></i>
+        </a>
+    </section>
+
+    <!-- MAIN ATLAS SECTION -->
+    <section id="atlas" class="atlas-section">
+        <div class="container">
+            
+            <!-- Category Tabs -->
+            <div class="navigation-tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'enamel')"><i class="fa-solid fa-tooth"></i> Enamel (5 Slides)</button>
+                <button class="tab-btn" onclick="switchTab(event, 'pulp')"><i class="fa-solid fa-heart-pulse"></i> Pulp (5 Slides)</button>
+                <button class="tab-btn" onclick="switchTab(event, 'dentin')"><i class="fa-solid fa-layer-group"></i> Dentin (5 Slides)</button>
+            </div>
+
+            <!-- ================= ENAMEL SECTION ================= -->
+            <div id="enamel" class="content-section active">
+                <div class="section-header">
+                    <h2>Enamel Histology Slides</h2>
+                    <i class="fa-solid fa-microscope" style="color: var(--electric-blue); font-size: 1.4rem;"></i>
+                </div>
+                
+                <div class="slider-container" id="enamel-slider">
+                    <button class="slider-btn prev" onclick="moveSlide('enamel-slider', -1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="slider-btn next" onclick="moveSlide('enamel-slider', 1)"><i class="fa-solid fa-chevron-right"></i></button>
+                    
+                    <div class="slides-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="slide active">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Enamel Slide 1">
+                            <div class="slide-caption">Slide 1: Enamel Rod Structure</div>
+                            <div class="hotspot" style="top: 35%; left: 45%;">
+                                <div class="label-card">
+                                    <h4>Enamel Rods</h4>
+                                    <p>Keyhole structural units composed of hydroxyapatite.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Enamel Slide 2">
+                            <div class="slide-caption">Slide 2: Hunter-Schreger Bands</div>
+                            <div class="hotspot" style="top: 40%; left: 55%;">
+                                <div class="label-card">
+                                    <h4>HSB Bands</h4>
+                                    <p>Alternating light and dark optical bands in enamel.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Enamel Slide 3">
+                            <div class="slide-caption">Slide 3: Striae of Retzius</div>
+                            <div class="hotspot" style="top: 50%; left: 30%;">
+                                <div class="label-card">
+                                    <h4>Incremental Lines</h4>
+                                    <p>Growth lines reflecting weekly enamel apposition.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80" alt="Enamel Slide 4">
+                            <div class="slide-caption">Slide 4: Enamel Tufts & Spindles</div>
+                            <div class="hotspot" style="top: 25%; left: 60%;">
+                                <div class="label-card">
+                                    <h4>Enamel Tufts</h4>
+                                    <p>Hypocalcified ribbon-like structures from DEJ.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="Enamel Slide 5">
+                            <div class="slide-caption">Slide 5: Amelodentinal Junction (DEJ)</div>
+                            <div class="hotspot" style="top: 60%; left: 40%;">
+                                <div class="label-card">
+                                    <h4>DEJ Boundary</h4>
+                                    <p>Scalloped interface connecting enamel to dentin.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Dots -->
+                    <div class="slider-dots">
+                        <span class="dot active" onclick="setSlide('enamel-slider', 0)"></span>
+                        <span class="dot" onclick="setSlide('enamel-slider', 1)"></span>
+                        <span class="dot" onclick="setSlide('enamel-slider', 2)"></span>
+                        <span class="dot" onclick="setSlide('enamel-slider', 3)"></span>
+                        <span class="dot" onclick="setSlide('enamel-slider', 4)"></span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Enamel</strong> is the most highly mineralized tissue in the human body (96% inorganic content). Use the slider controls or pagination dots above to switch between all 5 histological views.</p>
+                </div>
+            </div>
+
+            <!-- ================= PULP SECTION ================= -->
+            <div id="pulp" class="content-section">
+                <div class="section-header">
+                    <h2>Dental Pulp Histology Slides</h2>
+                    <i class="fa-solid fa-heart-pulse" style="color: var(--electric-blue); font-size: 1.4rem;"></i>
+                </div>
+                
+                <div class="slider-container" id="pulp-slider">
+                    <button class="slider-btn prev" onclick="moveSlide('pulp-slider', -1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="slider-btn next" onclick="moveSlide('pulp-slider', 1)"><i class="fa-solid fa-chevron-right"></i></button>
+                    
+                    <div class="slides-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="slide active">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Pulp Slide 1">
+                            <div class="slide-caption">Slide 1: Odontoblastic Layer</div>
+                            <div class="hotspot" style="top: 40%; left: 50%;">
+                                <div class="label-card">
+                                    <h4>Odontoblasts</h4>
+                                    <p>Outer peripheral cell layer lining the pulp cavity.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80" alt="Pulp Slide 2">
+                            <div class="slide-caption">Slide 2: Cell-Free Zone of Weil</div>
+                            <div class="hotspot" style="top: 35%; left: 45%;">
+                                <div class="label-card">
+                                    <h4>Zone of Weil</h4>
+                                    <p>Acellular zone beneath odontoblasts rich in nerve fibers.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Pulp Slide 3">
+                            <div class="slide-caption">Slide 3: Cell-Rich Zone</div>
+                            <div class="hotspot" style="top: 50%; left: 35%;">
+                                <div class="label-card">
+                                    <h4>Cell-Rich Zone</h4>
+                                    <p>Dense zone containing fibroblasts and undifferentiated cells.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Pulp Slide 4">
+                            <div class="slide-caption">Slide 4: Pulp Core & Vascular Supply</div>
+                            <div class="hotspot" style="top: 55%; left: 60%;">
+                                <div class="label-card">
+                                    <h4>Blood Vessels</h4>
+                                    <p>Central pulp core supplying nutrients to dental tissue.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="Pulp Slide 5">
+                            <div class="slide-caption">Slide 5: Apical Foramen Connection</div>
+                            <div class="hotspot" style="top: 70%; left: 50%;">
+                                <div class="label-card">
+                                    <h4>Apical Entry</h4>
+                                    <p>Main entrance for neurovascular bundles at root apex.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Dots -->
+                    <div class="slider-dots">
+                        <span class="dot active" onclick="setSlide('pulp-slider', 0)"></span>
+                        <span class="dot" onclick="setSlide('pulp-slider', 1)"></span>
+                        <span class="dot" onclick="setSlide('pulp-slider', 2)"></span>
+                        <span class="dot" onclick="setSlide('pulp-slider', 3)"></span>
+                        <span class="dot" onclick="setSlide('pulp-slider', 4)"></span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p>The <strong>Dental Pulp</strong> is a soft vascular connective tissue that occupies the central cavity of the tooth, maintaining vitality and sensory responses.</p>
+                </div>
+            </div>
+
+            <!-- ================= DENTIN SECTION ================= -->
+            <div id="dentin" class="content-section">
+                <div class="section-header">
+                    <h2>Dentin Histology Slides</h2>
+                    <i class="fa-solid fa-layer-group" style="color: var(--electric-blue); font-size: 1.4rem;"></i>
+                </div>
+                
+                <div class="slider-container" id="dentin-slider">
+                    <button class="slider-btn prev" onclick="moveSlide('dentin-slider', -1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="slider-btn next" onclick="moveSlide('dentin-slider', 1)"><i class="fa-solid fa-chevron-right"></i></button>
+                    
+                    <div class="slides-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="slide active">
+                            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80" alt="Dentin Slide 1">
+                            <div class="slide-caption">Slide 1: Dentinal Tubules</div>
+                            <div class="hotspot" style="top: 40%; left: 45%;">
+                                <div class="label-card">
+                                    <h4>Dentinal Tubules</h4>
+                                    <p>Parallel microscopic channels radiating from pulp to DEJ.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80" alt="Dentin Slide 2">
+                            <div class="slide-caption">Slide 2: Peritubular vs Intertubular Dentin</div>
+                            <div class="hotspot" style="top: 30%; left: 50%;">
+                                <div class="label-card">
+                                    <h4>Peritubular Dentin</h4>
+                                    <p>Highly mineralized dentin lining the inner tubule wall.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80" alt="Dentin Slide 3">
+                            <div class="slide-caption">Slide 3: Predentin Zone</div>
+                            <div class="hotspot" style="top: 60%; left: 40%;">
+                                <div class="label-card">
+                                    <h4>Predentin Layer</h4>
+                                    <p>Unmineralized organic matrix bordering the pulp.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80" alt="Dentin Slide 4">
+                            <div class="slide-caption">Slide 4: Tome's Granular Layer</div>
+                            <div class="hotspot" style="top: 35%; left: 65%;">
+                                <div class="label-card">
+                                    <h4>Tome's Layer</h4>
+                                    <p>Granular appearance in root dentin adjacent to cementum.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="slide">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Dentin Slide 5">
+                            <div class="slide-caption">Slide 5: Secondary & Tertiary Dentin</div>
+                            <div class="hotspot" style="top: 50%; left: 30%;">
+                                <div class="label-card">
+                                    <h4>Tertiary Dentin</h4>
+                                    <p>Reparative dentin formed in response to stimuli/caries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Dots -->
+                    <div class="slider-dots">
+                        <span class="dot active" onclick="setSlide('dentin-slider', 0)"></span>
+                        <span class="dot" onclick="setSlide('dentin-slider', 1)"></span>
+                        <span class="dot" onclick="setSlide('dentin-slider', 2)"></span>
+                        <span class="dot" onclick="setSlide('dentin-slider', 3)"></span>
+                        <span class="dot" onclick="setSlide('dentin-slider', 4)"></span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>Dentin</strong> forms the main bulk of the tooth structure. It contains specialized tubules that transmit biological signals and thermal sensation to the pulp core.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JavaScript Controls -->
+    <script>
+        // Switch Section Tabs
+        function switchTab(evt, tabId) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Slider Navigation Logic
+        function moveSlide(sliderId, direction) {
+            const container = document.getElementById(sliderId);
+            const slides = container.querySelectorAll('.slide');
+            let activeIndex = 0;
+
+            slides.forEach((slide, idx) => {
+                if (slide.classList.contains('active')) {
+                    activeIndex = idx;
+                }
+            });
+
+            let newIndex = activeIndex + direction;
+            if (newIndex >= slides.length) newIndex = 0;
+            if (newIndex < 0) newIndex = slides.length - 1;
+
+            setSlide(sliderId, newIndex);
+        }
+
+        function setSlide(sliderId, slideIndex) {
+            const container = document.getElementById(sliderId);
+            const slides = container.querySelectorAll('.slide');
+            const dots = container.querySelectorAll('.dot');
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[slideIndex].classList.add('active');
+            if (dots[slideIndex]) dots[slideIndex].classList.add('active');
+        }
+
+        // Canvas Wave Background
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const count = 65;
+
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                baseY: Math.random() * height,
+                size: Math.random() * 2 + 1,
+                angle: Math.random() * Math.PI * 2,
+                speed: 0.012 + Math.random() * 0.008,
+                range: 25 + Math.random() * 45
+            });
+        }
+
+        function renderWave() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(0, 242, 255, 0.75)';
+            ctx.strokeStyle = 'rgba(0, 242, 255, 0.07)';
+
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.angle += p.speed;
+                p.y = p.baseY + Math.sin(p.angle) * p.range;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(renderWave);
+        }
+        renderWave();
+    </script>
+</body>
+</html>
